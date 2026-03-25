@@ -1,0 +1,223 @@
+/* ============================================================
+   ProductCard.css v3 — Balanced sizing, readable typography
+   ============================================================ */
+
+.pc {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s var(--ease-out) var(--delay, 0s),
+    transform 0.75s var(--ease-out) var(--delay, 0s),
+    box-shadow 0.4s ease;
+}
+
+.pc:hover {
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+.pc--in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Alternate: even cards flip the layout */
+.pc:nth-child(even) {
+  grid-template-columns: 58% 42%;
+  direction: rtl;
+}
+.pc:nth-child(even) > * {
+  direction: ltr;
+}
+
+/* ---- IMAGE ---- */
+.pc__img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.pc__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.88) saturate(0.95);
+  transform: scale(1.04);
+  transition: transform 0.9s var(--ease-out), filter 0.9s ease;
+}
+.pc:hover .pc__img {
+  transform: scale(1.0);
+  filter: brightness(0.96) saturate(1.05);
+}
+.pc__img-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(17,16,9,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+.pc:nth-child(even) .pc__img-veil {
+  background: linear-gradient(to left, rgba(17,16,9,0.1) 0%, transparent 50%);
+}
+
+/* ---- BODY ---- */
+.pc__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 2.8rem 2.8rem 2.8rem 3rem;
+  position: relative;
+}
+
+/* Left accent bar */
+.pc__body::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2.5rem;
+  bottom: 2.5rem;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--border-gold), transparent);
+}
+.pc:nth-child(even) .pc__body {
+  padding: 2.8rem 3rem 2.8rem 2.8rem;
+}
+.pc:nth-child(even) .pc__body::before {
+  left: auto;
+  right: 0;
+}
+
+/* Index + Tagline */
+.pc__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.pc__num {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--gold-dim);
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+.pc__tagline {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Name */
+.pc__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Description */
+.pc__desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1vw, 0.96rem);
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.85;
+}
+
+/* Footer */
+.pc__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.4rem;
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.pc__price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.pc__price {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.8vw, 1.9rem);
+  font-weight: 400;
+  color: var(--gold-light);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.pc__weight {
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 900px) {
+  .pc,
+  .pc:nth-child(even) {
+    grid-template-columns: 1fr;
+    direction: ltr;
+    min-height: unset;
+    max-width: 600px;
+  }
+  .pc__img-wrap {
+    height: 300px;
+  }
+  .pc__body,
+  .pc:nth-child(even) .pc__body {
+    padding: 2rem 1.8rem;
+  }
+  .pc__body::before,
+  .pc:nth-child(even) .pc__body::before {
+    display: none;
+  }
+  .pc__name {
+    font-size: 1.6rem;
+  }
+  .pc__desc {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pc,
+  .pc:nth-child(even) {
+    max-width: 100%;
+    border-radius: var(--radius-sm);
+  }
+  .pc__img-wrap {
+    height: 240px;
+  }
+  .pc__body,
+  .pc:nth-child(even) .pc__body {
+    padding: 1.5rem 1.2rem;
+    gap: 0.9rem;
+  }
+  .pc__name {
+    font-size: 1.4rem;
+  }
+  .pc__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
